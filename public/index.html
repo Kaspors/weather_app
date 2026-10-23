@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#4a90e2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Weather">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/icon.svg">
+  <title>Weather</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body data-sky="clear">
+  <!-- Shared gradients for all weather illustrations -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <radialGradient id="g-sun" cx="40%" cy="35%" r="70%">
+        <stop offset="0" stop-color="#fff6b0"/><stop offset=".55" stop-color="#ffd23f"/><stop offset="1" stop-color="#ff9f1c"/>
+      </radialGradient>
+      <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+        <stop offset="0" stop-color="#ffe066" stop-opacity=".7"/><stop offset="1" stop-color="#ffe066" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="g-cloud" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#dfe7f2"/>
+      </linearGradient>
+      <linearGradient id="g-cloud-dark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#c3cddb"/><stop offset="1" stop-color="#8794a8"/>
+      </linearGradient>
+      <linearGradient id="g-rain" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#7cc6ff"/><stop offset="1" stop-color="#2f80ed"/>
+      </linearGradient>
+      <linearGradient id="g-bolt" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff3a0"/><stop offset="1" stop-color="#ffb800"/>
+      </linearGradient>
+      <filter id="f-soft" x="-30%" y="-30%" width="160%" height="160%">
+        <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#1b3a6b" flood-opacity=".18"/>
+      </filter>
+    </defs>
+  </svg>
+
+  <div class="sunny-rays" aria-hidden="true"></div>
+
+  <main class="app">
+    <header class="top">
+      <button class="place" id="placeBtn" aria-label="Change location">
+        <svg viewBox="0 0 24 24" class="pin"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+        <span id="placeName">Locating…</span>
+      </button>
+    </header>
+
+    <section class="hero">
+      <div class="hero-art" id="heroArt"></div>
+      <div class="hero-temp" id="heroTemp">--°</div>
+      <div class="hero-cond" id="heroCond">&nbsp;</div>
+      <div class="hero-range" id="heroRange">&nbsp;</div>
+    </section>
+
+    <button class="sunny-btn" id="sunnyBtn" aria-pressed="false">
+      <span class="sunny-icon">☀️</span>
+      <span class="sunny-label">Make it sunny</span>
+    </button>
+
+    <section class="card stats" id="stats"></section>
+
+    <section class="card">
+      <h2 class="card-title">7-day best forecast</h2>
+      <ul class="days" id="days"></ul>
+    </section>
+
+    <section class="card sources">
+      <h2 class="card-title">Blended from 4 providers</h2>
+      <div class="chips" id="providers"></div>
+      <p class="note">Each day averages temperature, rain and wind across all four models and picks the weather most of them agree on. Tap a day to see each provider.</p>
+    </section>
+
+    <p class="error" id="error" hidden></p>
+  </main>
+
+  <div class="sheet" id="sheet" hidden>
+    <div class="sheet-panel">
+      <div class="sheet-head">
+        <input id="searchInput" type="search" placeholder="Search city" autocomplete="off">
+        <button id="sheetClose" class="link">Cancel</button>
+      </div>
+      <button class="link locate" id="locateBtn">Use my location</button>
+      <ul class="results" id="results"></ul>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

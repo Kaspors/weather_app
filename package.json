@@ -1,0 +1,13 @@
+{
+  "name": "weather-app",
+  "version": "0.1.0",
+  "description": "Blends forecasts from 4 weather providers into one best forecast",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "MOCK=1 node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
